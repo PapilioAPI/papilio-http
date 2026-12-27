@@ -14,6 +14,7 @@ from ._client import (
     UnsupportedMediaTypeError,
 )
 from ._http import HTTPError
+from ._mapping import ErrorHandlers, FailureStatus
 from ._meta import ConflictMeta, NotFoundMeta, RateLimitMeta
 from ._server import (
     BadGatewayError,
@@ -41,6 +42,8 @@ Unauthorized = UnauthorizedError
 UnsupportedMediaType = UnsupportedMediaTypeError
 
 __all__ = [
+    "ErrorHandlers",
+    "FailureStatus",
     "batch_error",
     "BadGatewayError",
     "BadRequestError",
