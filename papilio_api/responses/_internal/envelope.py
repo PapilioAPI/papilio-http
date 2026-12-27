@@ -1,11 +1,10 @@
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from sys import version_info
 from typing import ClassVar, Literal, NotRequired, Protocol
 
-if version_info < (3, 12):
+try:
     from typing_extensions import TypedDict
-else:
+except ImportError:
     from typing import TypedDict
 
 from .problem import ValidationIssueDetails

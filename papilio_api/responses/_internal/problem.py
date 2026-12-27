@@ -1,10 +1,9 @@
 from collections.abc import Mapping
-from sys import version_info
 from typing import Literal, NotRequired
 
-if version_info < (3, 12):
+try:
     from typing_extensions import TypedDict
-else:
+except ImportError:
     from typing import TypedDict
 
 
