@@ -1,6 +1,12 @@
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from typing import ClassVar, Literal, NotRequired, Protocol, TypedDict
+from sys import version_info
+from typing import ClassVar, Literal, NotRequired, Protocol
+
+if version_info < (3, 12):
+    from typing_extensions import TypedDict
+else:
+    from typing import TypedDict
 
 from .problem import ValidationIssueDetails
 

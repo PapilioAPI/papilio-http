@@ -1,5 +1,11 @@
 from collections.abc import Mapping
-from typing import Literal, NotRequired, TypedDict
+from sys import version_info
+from typing import Literal, NotRequired
+
+if version_info < (3, 12):
+    from typing_extensions import TypedDict
+else:
+    from typing import TypedDict
 
 
 class ValidationIssueDetails(TypedDict):
