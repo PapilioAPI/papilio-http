@@ -21,7 +21,7 @@ from ._server import (
     InternalServerError,
     ServiceUnavailableError,
 )
-from ._validation import InvalidInputError, ValidationIssue
+from ._validation import InvalidInputError, ValidationIssue, batch_error
 
 BadGateway = BadGatewayError
 BadRequest = BadRequestError
@@ -41,6 +41,7 @@ Unauthorized = UnauthorizedError
 UnsupportedMediaType = UnsupportedMediaTypeError
 
 __all__ = [
+    "batch_error",
     "BadGatewayError",
     "BadRequestError",
     "ConflictError",

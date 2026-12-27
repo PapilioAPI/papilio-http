@@ -1,9 +1,11 @@
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from typing import Generic, Literal, TypeVar
+from typing import Generic, Literal, TypeVar, overload
 
-from ._internal.envelope import ItemError
+from ._internal.envelope import IndexedError, ItemError, item_errors
 from ._internal.problem import ValidationIssueDetails
 
+_Out = TypeVar("_Out")
 _Item = TypeVar("_Item")
 _Meta = TypeVar("_Meta")
 
@@ -23,6 +25,42 @@ class PartialResult(Generic[_Item]):
     data: _Item
     errors: list[ItemError]
     success: Literal[True] = True
+
+
+@overload
+def partial(
+    items: Iterable[_Item],
+    errors: Iterable[IndexedError],
+    *location: str | int,
+    transform: None = None,
+    suffix: tuple[str | int, ...] = (),
+) -> PartialResult[list[_Item]]: ...
+
+
+@overload
+def partial(
+    items: Iterable[_Item],
+    errors: Iterable[IndexedError],
+    *location: str | int,
+    transform: Callable[[_Item], _Out],
+    suffix: tuple[str | int, ...] = (),
+) -> PartialResult[list[_Out]]: ...
+
+
+def partial(
+    items: Iterable[_Item],
+    errors: Iterable[IndexedError],
+    *location: str | int,
+    transform: Callable[[_Item], _Out] | None = None,
+    suffix: tuple[str | int, ...] = (),
+) -> PartialResult[list[_Item]] | PartialResult[list[_Out]]:
+    """Build a partial response from independent success and error iterables."""
+    issues = item_errors(errors, *location, suffix=suffix)
+    if transform is None:
+        data = list(items)
+        return PartialResult(data=data, errors=issues)
+    converted = [transform(item) for item in items]
+    return PartialResult(data=converted, errors=issues)
 
 
 @dataclass(frozen=True, slots=True)

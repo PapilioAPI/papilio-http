@@ -1,8 +1,8 @@
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from http import HTTPStatus
 
-from ..responses import Error, ErrorDetail, ItemError
+from ..responses import Error, ErrorDetail, IndexedError, ItemError, item_errors
 from ..responses._internal.problem import ValidationIssueDetails
 from ._http import HTTPError
 
@@ -57,3 +57,14 @@ class InvalidInputError(HTTPError[None]):
         error = super().to_error()
         error["issues"] = [issue.to_details() for issue in self.issues]
         return error
+
+
+def batch_error(
+    errors: Iterable[IndexedError],
+    *location: str | int,
+    code: str = "invalid_input",
+    suffix: tuple[str | int, ...] = (),
+) -> InvalidInputError:
+    """Build a validation error when the caller rejects a whole batch."""
+    issues = item_errors(errors, *location, suffix=suffix)
+    return InvalidInputError.from_items(issues, code=code)
