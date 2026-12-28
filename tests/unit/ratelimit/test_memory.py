@@ -2,7 +2,7 @@ from collections.abc import Callable
 
 import pytest
 
-from papilio_api.ratelimit import Memory, Rule
+from papilio_http.ratelimit import Memory, Rule
 
 
 @pytest.fixture

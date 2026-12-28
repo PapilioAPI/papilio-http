@@ -1,6 +1,6 @@
 import pytest
 
-from papilio_api.pagination import PagerMeta
+from papilio_http.pagination import PagerMeta
 
 
 @pytest.mark.parametrize(

@@ -4,12 +4,12 @@ from uuid import uuid4
 import pytest
 from anyio import create_task_group
 
-from papilio_api.ratelimit import Take
+from papilio_http.ratelimit import Take
 
 pytest.importorskip("papilio_redis")
 from papilio_redis import Client  # noqa: E402
 
-from papilio_api.ratelimit.redis import Redis  # noqa: E402
+from papilio_http.ratelimit.redis import Redis  # noqa: E402
 
 _URL = getenv("PAPILIO_TEST_REDIS_URL")
 pytestmark = pytest.mark.skipif(not _URL, reason="Set PAPILIO_TEST_REDIS_URL.")

@@ -1,7 +1,7 @@
 import pytest
 
-from papilio_api import errors
-from papilio_api.errors import (
+from papilio_http import errors
+from papilio_http.errors import (
     InvalidInputError,
     MethodNotAllowedError,
     NotFoundError,
@@ -10,7 +10,7 @@ from papilio_api.errors import (
     UnauthorizedError,
     ValidationIssue,
 )
-from papilio_api.responses import Error
+from papilio_http.responses import Error
 
 
 def test_public_http_exceptions_use_canonical_error_names() -> None:

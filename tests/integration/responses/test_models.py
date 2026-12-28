@@ -4,11 +4,11 @@ from typing import ClassVar
 import msgspec
 from pydantic import BaseModel
 
-from papilio_api.errors import ConflictError, InvalidInputError, ValidationIssue
-from papilio_api.responses import Error, ItemError, item_errors
-from papilio_api.responses import dataclass as dataclass_models
-from papilio_api.responses import msgspec as msgspec_models
-from papilio_api.responses import pydantic as pydantic_models
+from papilio_http.errors import ConflictError, InvalidInputError, ValidationIssue
+from papilio_http.responses import Error, ItemError, item_errors
+from papilio_http.responses import dataclass as dataclass_models
+from papilio_http.responses import msgspec as msgspec_models
+from papilio_http.responses import pydantic as pydantic_models
 
 
 class ConflictBodyMeta(BaseModel):

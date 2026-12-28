@@ -1,7 +1,7 @@
 from typing import ClassVar, assert_type
 
-from papilio_api.errors import batch_error
-from papilio_api.responses import ItemError, dataclass, msgspec, pydantic
+from papilio_http.errors import batch_error
+from papilio_http.responses import ItemError, dataclass, msgspec, pydantic
 
 
 class Missing:

@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import msgspec
 import pytest
 
-from papilio_api.val import msgspec as val
+from papilio_http.val import msgspec as val
 
 
 @dataclass

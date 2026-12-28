@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import pytest
 from pydantic import BaseModel, TypeAdapter, ValidationError
 
-from papilio_api.val import pydantic as val
+from papilio_http.val import pydantic as val
 
 
 @dataclass

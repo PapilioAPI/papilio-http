@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling>=1.32,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "papilio-http"
+version = "0.1.0.dev0"
+description = "Shared HTTP errors, responses, pagination, uploads and rate limits"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["papilio-auth==0.1.0.dev0"]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Source = "https://github.com/PapilioAPI/papilio-http"
+Documentation = "https://github.com/PapilioAPI/papilio-http/tree/main/docs"
+Issues = "https://github.com/PapilioAPI/papilio-http/issues"
+
+[project.optional-dependencies]
+pydantic = ["pydantic>=2.9,<3", "typing-extensions>=4.12,<5"]
+msgspec = ["msgspec>=0.23,<1"]
+rate-limit = ["limits>=5.8,<6"]
+rate-limit-redis = ["papilio-http[rate-limit]", "papilio-redis==0.1.0.dev0"]
+search = ["papilio-helpers==0.1.0.dev0"]
+files = ["papilio-files==0.1.0.dev0"]
+cursor = ["papilio-http[pydantic]", "cryptography>=51.0.1,<52"]
+
+[dependency-groups]
+test = ["papilio-http[files,pydantic,msgspec,search,rate-limit-redis]", "pytest>=9,<10", "httpx>=0.29,<1", "anyio>=4,<5"]
+dev = ["ruff>=0.15,<1", "pyright>=1.1.390,<2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["papilio_http"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["papilio_http", "tests", "docs", "assets", "benchmarks", "scripts", "typings", "CHANGELOG.md", "LICENSE", "README.md", "README.fa.md", "SECURITY.md", "CONTRIBUTING.md", "ARCHITECTURE.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "TID251"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"typing.Any" = { msg = "Use the native type or a typed adapter contract." }
+"typing_extensions.Any" = { msg = "Use the native type or a typed adapter contract." }
+
+[tool.pyright]
+include = ["papilio_http", "tests"]
+pythonVersion = "3.11"
+typeCheckingMode = "strict"

@@ -6,9 +6,9 @@ import msgspec
 import pytest
 from pydantic import TypeAdapter
 
-from papilio_api.search import dataclass as dc
-from papilio_api.search import msgspec as ms
-from papilio_api.search import pydantic as py
+from papilio_http.search import dataclass as dc
+from papilio_http.search import msgspec as ms
+from papilio_http.search import pydantic as py
 
 Fields = Literal["title", "length"]
 
