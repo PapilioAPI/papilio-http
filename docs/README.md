@@ -1,6 +1,8 @@
 # Papilio HTTP guide
 
-Share HTTP error mappings, typed envelopes, filters, pagination, conditional requests and upload policies across web frameworks.
+[Authentication and permissions](auth.md)
+
+Share authentication, permissions, HTTP error mappings, typed envelopes, filters, pagination, conditional requests and upload policies across web frameworks.
 
 ```python
 from papilio_http.errors import NotFoundError
@@ -10,7 +12,7 @@ assert NotFoundError().status_code == 404
 
 ## Guides
 
-- [Controller tools in 0.5.1](controller-tools.md)
+- [Controller tools](controller-tools.md)
 - [HTTP errors](errors.md)
 - [Pagination metadata](pagination.md)
 - [Rate limits](rate-limit.md)

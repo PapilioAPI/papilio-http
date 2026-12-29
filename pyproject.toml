@@ -5,12 +5,12 @@ build-backend = "hatchling.build"
 [project]
 name = "papilio-http"
 version = "0.1.0.dev0"
-description = "Shared HTTP errors, responses, pagination, uploads and rate limits"
+description = "HTTP authentication, errors, responses, pagination, uploads and rate limits"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
-dependencies = ["papilio-auth==0.1.0.dev0"]
+dependencies = []
 classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",

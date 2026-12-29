@@ -2,9 +2,8 @@
 
 from collections.abc import Awaitable, Callable
 
-from papilio_auth import AuthStore as BaseAuthStore
-
-from .errors import ForbiddenError, UnauthorizedError
+from ..errors import ForbiddenError, UnauthorizedError
+from ._store import BaseAuthStore
 
 
 class AuthStore(BaseAuthStore):

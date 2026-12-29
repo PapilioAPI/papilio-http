@@ -1,4 +1,4 @@
-# Controller tools in 0.5.1
+# Controller tools
 
 ## Convert domain errors
 
@@ -35,7 +35,7 @@ Map any domain exception it raises with `error_handlers({Denied: ForbiddenError}
 
 ```python
 from papilio_fastapi.dependencies.dishka import authenticate, authorize
-from papilio_auth import Perm
+from papilio_http.auth import Perm
 
 current = authenticate(Tokens)
 require = authorize(current, Policy)
@@ -93,7 +93,7 @@ The service raises on denial. Map domain exceptions through error_handlers.
 ```python
 from papilio_fastapi import Controller, FastAPI, get
 from papilio_fastapi.dependencies.dishka import DishkaAuthStore
-from papilio_auth import Perm
+from papilio_http.auth import Perm
 
 auth = DishkaAuthStore()
 auth.bearer()
@@ -112,10 +112,10 @@ app = FastAPI(auth_store=auth, controllers=[Reports])
 ```
 
 The default Dishka keys are `Verifier` and `Authorizer` from
-`papilio_auth`. Register the services once in your provider.
+`papilio_http.auth`. Register the services once in your provider.
 
 ```python
-from papilio_auth import Authorizer, Verifier
+from papilio_http.auth import Authorizer, Verifier
 
 provider.alias(Tokens, provides=Verifier)
 provider.alias(Policy, provides=Authorizer)
