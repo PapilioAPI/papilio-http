@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
 
 - Expose identity contracts, permission checks and the framework-independent `BaseAuthStore` in `papilio_http.auth`. The HTTP `AuthStore` keeps its 401 and 403 behavior.
 
