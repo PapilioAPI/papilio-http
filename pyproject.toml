@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "papilio-http"
-version = "0.1.0"
+version = "0.0.1"
 description = "HTTP authentication, errors, responses, pagination, uploads and rate limits"
 readme = "README.md"
 license = "MIT"
@@ -28,9 +28,9 @@ Issues = "https://github.com/PapilioAPI/papilio-http/issues"
 pydantic = ["pydantic>=2.9,<3", "typing-extensions>=4.12,<5"]
 msgspec = ["msgspec>=0.23,<1"]
 rate-limit = ["limits>=5.8,<6"]
-rate-limit-redis = ["papilio-http[rate-limit]", "papilio-redis==0.1.0"]
-search = ["papilio-helpers==0.1.0"]
-files = ["papilio-files==0.1.0"]
+rate-limit-redis = ["papilio-http[rate-limit]", "papilio-redis==0.0.1"]
+search = ["papilio-helpers==0.0.1"]
+files = ["papilio-files==0.0.1"]
 cursor = ["papilio-http[pydantic]", "cryptography>=51.0.1,<52"]
 
 [dependency-groups]
