@@ -1,26 +1,22 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="540" alt="Papilio HTTP">
+    <img src="assets/banner-light.svg" width="1120" alt="Papilio HTTP">
   </picture>
   <h1>Papilio HTTP</h1>
 </div>
 
 [فارسی](README.fa.md) · [Guides](docs/README.md) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT](LICENSE)
 
-Share HTTP error mappings, typed envelopes, filters, pagination, conditional requests and upload policies across web frameworks.
+Share authentication, error responses, pagination, conditional requests and upload policies across FastAPI and Litestar. The base package includes identity and permission checks and has no runtime dependencies.
 
-Use the shared error and response contracts directly. Choose the FastAPI or Litestar adapter to connect them to a router.
+## Install from a checkout
 
-## Install from source
-
-Development build • Python >=3.11. Run in a virtual environment from the repository root.
+Python >=3.11 · Run from the repository root in a virtual environment.
 
 ```sh
-python -m pip install "papilio-auth @ git+https://github.com/PapilioAPI/papilio-auth.git@main" .
+python -m pip install .
 ```
-
-Git installs the related packages from their main branches. Pin each reference to a commit for reproducible builds.
 
 ## Example
 
@@ -30,6 +26,19 @@ from papilio_http.errors import NotFoundError
 assert NotFoundError().status_code == 404
 ```
 
+## Authentication and permissions
+
+Use [`AuthStore`](docs/auth.md) to return a 401 challenge for a missing identity and 403 for denied access. Select `BaseAuthStore` for the plain `Unauthenticated` and `Forbidden` exceptions. Bind guards once when registering protected routes.
+
+```python
+from papilio_http.auth import AuthStore, Perm
+
+store = AuthStore(challenge="Bearer")
+granted = Perm.read | Perm.update
+assert Perm.allows(granted, Perm.update)
+assert not Perm.allows(granted, Perm.delete)
+```
+
 ## Optional features
 
 `pydantic`, `msgspec`, `rate-limit`, `rate-limit-redis`, `search`, `files`, `cursor`
@@ -37,7 +46,11 @@ assert NotFoundError().status_code == 404
 Example installation
 
 ```sh
-python -m pip install "papilio-auth @ git+https://github.com/PapilioAPI/papilio-auth.git@main" ".[pydantic]"
+python -m pip install ".[pydantic]"
 ```
+
+## Related packages
+
+[`papilio-fastapi`](https://github.com/PapilioAPI/papilio-fastapi) · [`papilio-litestar`](https://github.com/PapilioAPI/papilio-litestar) · [`papilio-files`](https://github.com/PapilioAPI/papilio-files) · [All Papilio packages](https://github.com/PapilioAPI/papilio#explore-the-ecosystem)
 
 [Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-http/issues)
